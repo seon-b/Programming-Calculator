@@ -9,8 +9,9 @@
     "web-vitals": "^1.1.2"
   },
   "scripts": {
-    "start": "",
-    "build": ""
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "eslintConfig": {
     "extends": [
