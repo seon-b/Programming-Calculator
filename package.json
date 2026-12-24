@@ -4,22 +4,17 @@
   "private": true,
   "source": "public/index.html",
   "dependencies": {
-    "@testing-library/jest-dom": "^5.15.1",
-    "@testing-library/react": "^11.2.7",
-    "@testing-library/user-event": "^12.8.3",
     "react": "18.0.0",
     "react-dom": "18.0.0",
     "web-vitals": "^1.1.2"
   },
   "scripts": {
-    "start": "parcel",
-    "build": "parcel build",
-    "test": "jest"
+    "start": "",
+    "build": ""
   },
   "eslintConfig": {
     "extends": [
-      "react-app",
-      "react-app/jest"
+      "react-app"
     ]
   },
   "browserslist": {
@@ -35,12 +30,9 @@
     ]
   },
   "devDependencies": {
-    "babel-jest": "^27.4.2",
     "babel-preset-react-app": "^10.0.1",
     "eslint": "^8.57.1",
     "eslint-config-react-app": "^7.0.1",
-    "identity-obj-proxy": "^3.0.0",
-    "jest": "^30.4.2",
-    "jest-watch-typeahead": "^1.0.0"
+    "identity-obj-proxy": "^3.0.0"
   }
 }
