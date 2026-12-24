@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
-import SubmitButton from "./SubmitButton.js";
+import SubmitButton from "./SubmitButton.jsx";
 import "./Component.css";
-import { ErrorContext } from "../Contexts/ErrorContext.js";
+import { ErrorContext } from "../Contexts/ErrorContext.jsx";
 
 const ComplementCalculator = (props) => {
   const [complementCalculatorState, setcomplementCalculatorState] = useState({
@@ -70,7 +70,7 @@ const ComplementCalculator = (props) => {
       let formatBinaryNumber;
       formatBinaryNumber = complementCalculatorState.binaryNumber.padStart(
         8,
-        "0"
+        "0",
       );
 
       for (let i = 0; i < formatBinaryNumber.length; i++) {

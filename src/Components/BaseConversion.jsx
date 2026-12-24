@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from "react";
-import SubmitButton from "./SubmitButton.js";
+import SubmitButton from "./SubmitButton.jsx";
 import "./Component.css";
-import { ErrorContext } from "../Contexts/ErrorContext.js";
+import { ErrorContext } from "../Contexts/ErrorContext.jsx";
 
 const BaseConversion = (props) => {
   const [baseConversionState, setbaseConversionState] = useState({
@@ -111,7 +111,7 @@ const BaseConversion = (props) => {
   const convertInputToSelectedBase = (
     inputValue,
     currentBase,
-    convertToBase
+    convertToBase,
   ) => {
     let isBaseValid;
     let parsedInput = 0;

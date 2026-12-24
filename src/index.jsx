@@ -8,8 +8,8 @@ const domNode = document.getElementById("root");
 const root = createRoot(domNode);
 root.render(
   <ErrorProvider>
-    <App />
-  </ErrorProvider>
+    <App />,
+  </ErrorProvider>,
 );
 
 // If you want to start measuring performance in your app, pass a function
