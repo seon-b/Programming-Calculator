@@ -1,6 +1,6 @@
 {
   "name": "programming-calculator",
-  "version": "1.0.0",
+  "version": "0.3.0",
   "private": true,
   "source": "public/index.html",
   "dependencies": {
