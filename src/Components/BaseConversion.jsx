@@ -2,6 +2,12 @@ import React, { useState, useEffect, useContext } from "react";
 import SubmitButton from "./SubmitButton.jsx";
 import "./Component.css";
 import { ErrorContext } from "../Contexts/ErrorContext.jsx";
+import {
+  getUserInput,
+  selectAChoice1,
+  selectAChoice2,
+  convertInputToSelectedBase,
+} from "../Functions/baseConversion.js";
 
 const BaseConversion = (props) => {
   const [baseConversionState, setbaseConversionState] = useState({
@@ -14,91 +20,12 @@ const BaseConversion = (props) => {
 
   const [error, setError] = useContext(ErrorContext);
 
-  const getUserInput = (e) => {
-    setbaseConversionState({
-      ...baseConversionState,
-      userInput: e.target.value,
-    });
-  };
-
-  const selectAChoice1 = (e) => {
-    if ("Base 2 (Binary)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId1: 2 });
-    } else if ("Base 8 (Octal)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId1: 8 });
-    } else if ("Base 10 (Decimal)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId1: 10 });
-    } else if ("Base 16 (Hexadecimal)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId1: 16 });
-    } else {
-    }
-  };
-
-  const selectAChoice2 = (e) => {
-    if ("Base 2 (Binary)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId2: 2 });
-    } else if ("Base 8 (Octal)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId2: 8 });
-    } else if ("Base 10 (Decimal)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId2: 10 });
-    } else if ("Base 16 (Hexadecimal)" === e.target.value) {
-      setbaseConversionState({ ...baseConversionState, baseId2: 16 });
-    } else {
-    }
-  };
-
-  const validateBinaryInputs = () => {
-    //regex used to validate inputs limit inputs to 1 bit minimum and 8 bit maximum
-
-    let regex = /(^[0-1]{1,8})$/;
-
-    const isInputValid1 = regex.test(baseConversionState.userInput);
-
-    if (isInputValid1 === true && baseConversionState.baseId1 === 2) {
-      return true;
-    } else {
-      return false;
-    }
-  };
-
-  const validateOctalInputs = () => {
-    let regex = /(^[0-7]{1,8})$/;
-
-    const isInputValid1 = regex.test(baseConversionState.userInput);
-
-    if (isInputValid1 === true && baseConversionState.baseId1 === 8) {
-      return true;
-    } else {
-      return false;
-    }
-  };
-
-  const validateDecimalInputs = () => {
-    let regex = /(^[0-9]{1,8})$/;
-
-    const isInputValid1 = regex.test(baseConversionState.userInput);
-
-    if (isInputValid1 === true && baseConversionState.baseId1 === 10) {
-      return true;
-    } else {
-      return false;
-    }
-  };
-
-  const validateHexaDecimalInputs = () => {
-    let regex = /(^[0-9a-fA-F]{1,8})$/;
-
-    const isInputValid1 = regex.test(baseConversionState.userInput);
-
-    if (isInputValid1 === true && baseConversionState.baseId1 === 16) {
-      return true;
-    } else {
-      return false;
-    }
-  };
-
-  const handleError = () => {
-    setError((currentState) => ({ ...currentState, isErrorPresent: true }));
+  const handleError = (errorMessage = "") => {
+    setError((currentState) => ({
+      ...currentState,
+      isErrorPresent: true,
+      errorMessage: errorMessage,
+    }));
   };
 
   useEffect(() => {
@@ -107,151 +34,6 @@ const BaseConversion = (props) => {
     }, 2000);
     return () => clearTimeout(timerId);
   }, [error]);
-
-  const convertInputToSelectedBase = (
-    inputValue,
-    currentBase,
-    convertToBase,
-  ) => {
-    let isBaseValid;
-    let parsedInput = 0;
-
-    inputValue = baseConversionState.userInput;
-    currentBase = baseConversionState.baseId1;
-    convertToBase = baseConversionState.baseId2;
-
-    if (!inputValue) {
-      setError((currentState) => ({
-        ...currentState,
-        errorMessage: "Error, input fields cannot be empty",
-      }));
-      handleError();
-
-      return;
-    }
-
-    if (inputValue.length > 8) {
-      setError((currentState) => ({
-        ...currentState,
-        errorMessage: "Error, numbers cannot be more than 8 digits",
-      }));
-      handleError();
-
-      return;
-    }
-
-    const convert = () => {
-      if (convertToBase === 2) {
-        if (baseConversionState.userInput.length > 4) {
-          //pads 0's to keep binary input 4 to 8 bits.
-          setbaseConversionState({
-            ...baseConversionState,
-            baseConversionOutput: parsedInput
-              .toString(convertToBase)
-              .padStart(8, "0"),
-          });
-        } else {
-          setbaseConversionState({
-            ...baseConversionState,
-            baseConversionOutput: parsedInput
-              .toString(convertToBase)
-              .padStart(4, "0"),
-          });
-        }
-      } else if (convertToBase === 16) {
-        setbaseConversionState({
-          ...baseConversionState,
-          baseConversionOutput: parsedInput
-            .toString(convertToBase)
-            .toUpperCase(),
-        });
-      } else if (convertToBase !== 2 && convertToBase !== 16) {
-        setbaseConversionState({
-          ...baseConversionState,
-          baseConversionOutput: parsedInput.toString(convertToBase),
-        });
-      } else {
-      }
-    };
-
-    parsedInput = parseInt(inputValue, currentBase);
-
-    if (currentBase === 2) {
-      isBaseValid = validateBinaryInputs();
-
-      if (isBaseValid === true) {
-        convert();
-      } else {
-        setbaseConversionState({
-          ...baseConversionState,
-          baseConversionOutput: "",
-        });
-        setError((currentState) => ({
-          ...currentState,
-          errorMessage: "Error, invalid binary number",
-        }));
-        handleError();
-      }
-    } else if (currentBase === 8) {
-      isBaseValid = validateOctalInputs();
-
-      if (isBaseValid === true) {
-        convert();
-      } else {
-        setbaseConversionState({
-          ...baseConversionState,
-          baseConversionOutput: "",
-        });
-        setError((currentState) => ({
-          ...currentState,
-          errorMessage: "Error, invalid octal number",
-        }));
-        handleError();
-      }
-    } else if (currentBase === 10) {
-      isBaseValid = validateDecimalInputs();
-
-      if (isBaseValid === true) {
-        convert();
-      } else {
-        setbaseConversionState({
-          ...baseConversionState,
-          baseConversionOutput: "",
-        });
-        setError((currentState) => ({
-          ...currentState,
-          errorMessage: "Error, invalid decimal number",
-        }));
-        handleError();
-      }
-    } else if (currentBase === 16) {
-      isBaseValid = validateHexaDecimalInputs();
-
-      if (isBaseValid === true) {
-        convert();
-      } else {
-        setbaseConversionState({
-          ...baseConversionState,
-          baseConversionOutput: "",
-        });
-        setError((currentState) => ({
-          ...currentState,
-          errorMessage: "Error, invalid hexadecimal number",
-        }));
-        handleError();
-      }
-    } else {
-      setbaseConversionState({
-        ...baseConversionState,
-        baseConversionOutput: "",
-      });
-      setError((currentState) => ({
-        ...currentState,
-        errorMessage: "Error, please enter a valid number",
-      }));
-      handleError();
-    }
-  };
 
   return (
     <>
@@ -268,7 +50,9 @@ const BaseConversion = (props) => {
             <label htmlFor="selectForm">Convert From</label>
           </div>
           <select
-            onChange={selectAChoice1}
+            onChange={(e) =>
+              selectAChoice1(e, baseConversionState, setbaseConversionState)
+            }
             className="inputFieldWidth inputFieldPadding"
             id="selectForm"
           >
@@ -292,7 +76,9 @@ const BaseConversion = (props) => {
             <label htmlFor="selectForm">Convert To</label>
           </div>
           <select
-            onChange={selectAChoice2}
+            onChange={(e) =>
+              selectAChoice2(e, baseConversionState, setbaseConversionState)
+            }
             className="inputFieldWidth inputFieldPadding"
             id="selectForm"
           >
@@ -319,7 +105,9 @@ const BaseConversion = (props) => {
             type="text"
             className="inputFieldWidth inputFieldPadding"
             id="inputfield1"
-            onChange={getUserInput}
+            onChange={(e) =>
+              getUserInput(e, baseConversionState, setbaseConversionState)
+            }
           />
         </div>
         <div className="inputFieldMargin">
@@ -341,7 +129,16 @@ const BaseConversion = (props) => {
 
         <SubmitButton
           inputName="Convert"
-          handleClick={convertInputToSelectedBase}
+          handleClick={() =>
+            convertInputToSelectedBase(
+              baseConversionState.userInput,
+              baseConversionState.baseId1,
+              baseConversionState.baseId2,
+              baseConversionState,
+              setbaseConversionState,
+              handleError,
+            )
+          }
         />
       </form>
     </>
