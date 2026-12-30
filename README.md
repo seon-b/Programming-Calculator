@@ -48,6 +48,6 @@ This component is not visible by default and is visible whenever a user input or
 
 ## Version History
 
-- 0.3.0 - Converted from [Parcel](https://parceljs.org/docs/) to [Vite](https://vite.dev/)
+- 0.3.0 - Converted from [Parcel](https://parceljs.org/docs/) to [Vite](https://vite.dev/), refactored code
 - 0.2.0 - Converted from [Create React App](https://create-react-app.dev/docs/getting-started/) to [Parcel](https://parceljs.org/docs/), ui updates
 - 0.1.0 - Initial release
