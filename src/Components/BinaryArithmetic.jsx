@@ -2,6 +2,15 @@ import React, { useState, useEffect, useContext } from "react";
 import SubmitButton from "./SubmitButton";
 import "./Component.css";
 import { ErrorContext } from "../Contexts/ErrorContext";
+import {
+  calculate,
+  changeSubmitButton1,
+  changeSubmitButton2,
+  changeSubmitButton3,
+  changeSubmitButton4,
+  getInputData1,
+  getInputData2,
+} from "../Functions/binaryArithmetic";
 
 const BinaryArithmetic = (props) => {
   const [binaryArithmeticState, setbinaryArithmeticState] = useState({
@@ -15,67 +24,12 @@ const BinaryArithmetic = (props) => {
 
   const [error, setError] = useContext(ErrorContext);
 
-  const changeSubmitButton1 = () => {
-    setbinaryArithmeticState({
-      ...binaryArithmeticState,
-      selectedOperator: "Add",
-      answerName: "Sum",
-    });
-  };
-
-  const changeSubmitButton2 = () => {
-    setbinaryArithmeticState({
-      ...binaryArithmeticState,
-      selectedOperator: "Subtract",
-      answerName: "Difference",
-    });
-  };
-
-  const changeSubmitButton3 = () => {
-    setbinaryArithmeticState({
-      ...binaryArithmeticState,
-      selectedOperator: "Multiply",
-      answerName: "Product",
-    });
-  };
-
-  const changeSubmitButton4 = () => {
-    setbinaryArithmeticState({
-      ...binaryArithmeticState,
-      selectedOperator: "Divide",
-      answerName: "Quotient",
-    });
-  };
-
-  const getInputData1 = (e) => {
-    setbinaryArithmeticState({
-      ...binaryArithmeticState,
-      binaryNumber1: e.target.value,
-    });
-  };
-
-  const getInputData2 = (e) => {
-    setbinaryArithmeticState({
-      ...binaryArithmeticState,
-      binaryNumber2: e.target.value,
-    });
-  };
-
-  const validateBinaryInputs = () => {
-    let regex = /(^[0-1]{1,8})$/;
-
-    const isInputValid1 = regex.test(binaryArithmeticState.binaryNumber1);
-    const isInputValid2 = regex.test(binaryArithmeticState.binaryNumber2);
-
-    if (isInputValid1 === true && isInputValid2 === true) {
-      return true;
-    } else {
-      return false;
-    }
-  };
-
-  const handleError = () => {
-    setError((currentState) => ({ ...currentState, isErrorPresent: true }));
+  const handleError = (errorMessage = "") => {
+    setError((currentState) => ({
+      ...currentState,
+      isErrorPresent: true,
+      errorMessage: errorMessage,
+    }));
   };
 
   useEffect(() => {
@@ -84,181 +38,6 @@ const BinaryArithmetic = (props) => {
     }, 2000);
     return () => clearTimeout(timerId);
   }, [error]);
-
-  const addBinaryNumber = () => {
-    let num1 = parseInt(binaryArithmeticState.binaryNumber1, 2);
-    let num2 = parseInt(binaryArithmeticState.binaryNumber2, 2);
-    let sumStr = "";
-
-    let sum = num1 + num2;
-    sumStr = sum.toString(2);
-
-    if (sumStr.length > 4) {
-      setbinaryArithmeticState({
-        ...binaryArithmeticState,
-        answer: sumStr.padStart(8, "0"),
-      });
-    } else {
-      setbinaryArithmeticState({
-        ...binaryArithmeticState,
-        answer: sumStr.padStart(4, "0"),
-      });
-    }
-  };
-
-  const subtractBinaryNumber = () => {
-    let num1 = parseInt(binaryArithmeticState.binaryNumber1, 2);
-    let num2 = parseInt(binaryArithmeticState.binaryNumber2, 2);
-    let differenceStr = "";
-
-    let difference = num1 - num2;
-
-    if (difference < 0) {
-      //represents a negative difference in 2's complement
-      difference = difference * -1;
-
-      differenceStr = difference.toString(2).padStart(8, "0");
-      calculateComplements();
-
-      setbinaryArithmeticState({
-        ...binaryArithmeticState,
-        negativeDifference: differenceStr,
-      });
-    } else {
-      differenceStr = difference.toString(2);
-
-      if (differenceStr.length > 4) {
-        setbinaryArithmeticState({
-          ...binaryArithmeticState,
-          answer: differenceStr.padStart(8, "0"),
-        });
-      } else {
-        setbinaryArithmeticState({
-          ...binaryArithmeticState,
-          answer: differenceStr.padStart(4, "0"),
-        });
-      }
-    }
-  };
-
-  const multiplyBinaryNumber = () => {
-    let num1 = parseInt(binaryArithmeticState.binaryNumber1, 2);
-    let num2 = parseInt(binaryArithmeticState.binaryNumber2, 2);
-    let productStr = "";
-
-    let product = num1 * num2;
-    productStr = product.toString(2);
-
-    if (productStr.length > 4) {
-      setbinaryArithmeticState({
-        ...binaryArithmeticState,
-        answer: productStr.padStart(8, "0"),
-      });
-    } else {
-      setbinaryArithmeticState({
-        ...binaryArithmeticState,
-        answer: productStr.padStart(4, "0"),
-      });
-    }
-  };
-
-  const divideBinaryNumber = () => {
-    let num1 = parseInt(binaryArithmeticState.binaryNumber1, 2);
-    let num2 = parseInt(binaryArithmeticState.binaryNumber2, 2);
-    let quotientStr = "";
-
-    let quotient = num1 / num2;
-    quotientStr = Math.floor(quotient).toString(2);
-
-    if (quotientStr.length > 4) {
-      setbinaryArithmeticState({
-        ...binaryArithmeticState,
-        answer: quotientStr.padStart(8, "0"),
-      });
-    } else {
-      setbinaryArithmeticState({
-        ...binaryArithmeticState,
-        answer: quotientStr.padStart(4, "0"),
-      });
-    }
-  };
-
-  //This function executes the selected operation
-  const calculate = () => {
-    let areInputsValid = false;
-    areInputsValid = validateBinaryInputs();
-
-    if (
-      !binaryArithmeticState.binaryNumber1 ||
-      !binaryArithmeticState.binaryNumber2
-    ) {
-      setError((currentState) => ({
-        ...currentState,
-        errorMessage: "Error, input fields cannot be empty",
-      }));
-      handleError();
-
-      return;
-    }
-
-    if (
-      binaryArithmeticState.binaryNumber1.length > 8 ||
-      binaryArithmeticState.binaryNumber2.length > 8
-    ) {
-      setError((currentState) => ({
-        ...currentState,
-        errorMessage: "Error, numbers cannot be more than 8 digits",
-      }));
-      handleError();
-
-      return;
-    }
-
-    if (areInputsValid === true) {
-      if (binaryArithmeticState.selectedOperator === "Add") {
-        addBinaryNumber();
-      } else if (binaryArithmeticState.selectedOperator === "Subtract") {
-        subtractBinaryNumber();
-      } else if (binaryArithmeticState.selectedOperator === "Multiply") {
-        multiplyBinaryNumber();
-      } else if (binaryArithmeticState.selectedOperator === "Divide") {
-        divideBinaryNumber();
-      } else {
-      }
-    } else {
-      setbinaryArithmeticState({ ...binaryArithmeticState, answer: "" });
-      setError((currentState) => ({
-        ...currentState,
-        errorMessage: "Error, invalid binary number",
-      }));
-      handleError();
-    }
-  };
-
-  const calculateComplements = () => {
-    let binaryNumberArray = [];
-    let binaryNumberInverse = "";
-
-    for (let i = 0; i < binaryArithmeticState.negativeDifference.length; i++) {
-      if (binaryArithmeticState.negativeDifference[i] === "0") {
-        binaryNumberArray.push("1");
-      } else if (binaryArithmeticState.negativeDifference[i] === "1") {
-        binaryNumberArray.push("0");
-      } else {
-      }
-    }
-
-    binaryNumberInverse = binaryNumberArray.join("");
-    let binaryNumberInverseSum =
-      parseInt(binaryNumberInverse, 2) + parseInt("1", 2);
-
-    let signedNumberOutput = binaryNumberInverseSum.toString(2);
-
-    setbinaryArithmeticState({
-      ...binaryArithmeticState,
-      answer: `Answer Negative: ${signedNumberOutput}`,
-    });
-  };
 
   return (
     <>
@@ -278,7 +57,9 @@ const BinaryArithmetic = (props) => {
             type="text"
             className="inputFieldWidth inputFieldPadding"
             id="inputfield1"
-            onChange={getInputData1}
+            onChange={(e) =>
+              getInputData1(e, binaryArithmeticState, setbinaryArithmeticState)
+            }
           />
         </div>
         <div className="inputFieldMargin">
@@ -289,7 +70,9 @@ const BinaryArithmetic = (props) => {
             type="text"
             className="inputFieldWidth inputFieldPadding"
             id="inputfield1"
-            onChange={getInputData2}
+            onChange={(e) =>
+              getInputData2(e, binaryArithmeticState, setbinaryArithmeticState)
+            }
           />
         </div>
 
@@ -301,7 +84,12 @@ const BinaryArithmetic = (props) => {
 
             <input
               className="radioButtonColor"
-              onChange={changeSubmitButton1}
+              onChange={() =>
+                changeSubmitButton1(
+                  binaryArithmeticState,
+                  setbinaryArithmeticState,
+                )
+              }
               type="radio"
               name="inlineRadioOptions"
               id="inlineRadio1"
@@ -315,7 +103,12 @@ const BinaryArithmetic = (props) => {
 
             <input
               className="radioButtonColor"
-              onChange={changeSubmitButton2}
+              onChange={() =>
+                changeSubmitButton2(
+                  binaryArithmeticState,
+                  setbinaryArithmeticState,
+                )
+              }
               type="radio"
               name="inlineRadioOptions"
               id="inlineRadio2"
@@ -329,7 +122,12 @@ const BinaryArithmetic = (props) => {
 
             <input
               className="radioButtonColor"
-              onChange={changeSubmitButton3}
+              onChange={() =>
+                changeSubmitButton3(
+                  binaryArithmeticState,
+                  setbinaryArithmeticState,
+                )
+              }
               type="radio"
               name="inlineRadioOptions"
               id="inlineRadio3"
@@ -342,7 +140,12 @@ const BinaryArithmetic = (props) => {
             </label>
             <input
               className="radioButtonColor"
-              onChange={changeSubmitButton4}
+              onChange={() =>
+                changeSubmitButton4(
+                  binaryArithmeticState,
+                  setbinaryArithmeticState,
+                )
+              }
               type="radio"
               name="inlineRadioOptions"
               id="inlineRadio4"
@@ -373,7 +176,13 @@ const BinaryArithmetic = (props) => {
         <div className="submitButtonComponent">
           <SubmitButton
             inputName={binaryArithmeticState.selectedOperator}
-            handleClick={calculate}
+            handleClick={() =>
+              calculate(
+                binaryArithmeticState,
+                setbinaryArithmeticState,
+                handleError,
+              )
+            }
           />
         </div>
       </form>
